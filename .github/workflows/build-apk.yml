@@ -29,13 +29,15 @@ jobs:
           java-version: "17"
           cache: gradle
 
-      - uses: android-actions/setup-android@v3
-
+      # Runner ubuntu-latest sudah membawa Android SDK; android-actions/setup-android
+      # gagal di runner saat ini ("Failed to find package 'tools'"), jadi SDK 35
+      # dipasang langsung memakai sdkmanager bawaan runner.
       # compileSdk/targetSdk 35 (android-app/app/build.gradle.kts)
       - name: Install Android SDK 35
         run: |
-          sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
 
       # gradlew di repo tidak selalu membawa bit executable
       - name: Build debug APK
