@@ -16,7 +16,7 @@ Aplikasi kasir (Point of Sale) terpusat untuk toko kelontong, retail, dan grosir
 - **Manajemen User & Karyawan**: terbuka permanen untuk admin, tanpa kode apa pun. Admin membuat akun kasir dan mengatur hak akses.
 - **Keamanan**: password hash PBKDF2 salt unik per user, rate limiting login, token sesi 256-bit, **password admin acak saat instalasi** (tidak ada password bawaan).
 - **Backup & restore** database 1 klik dari menu Pengaturan, dengan validasi dan cadangan pengaman otomatis.
-- **Update dari dalam aplikasi** (menu Pengaturan Toko): mengambil versi baru dari `cyber0404/point-of-sales`, dengan backup dan rollback; database, `.env`, dan pengaturan toko tidak ditimpa.
+- **Update dari dalam aplikasi** (menu Pengaturan Toko): mengambil versi baru dari `cyber0404/pembukuan-warung`, dengan backup dan rollback; database, `.env`, dan pengaturan toko tidak ditimpa.
 - **PWA**: bisa di-install ke layar utama HP/desktop. Source Android (`android-app/`, package `com.cyber004.pos`) dan desktop Electron (`desktop/`) disertakan untuk dibangun sendiri.
 
 ## Instal di STB / Server Linux (paling mudah)
@@ -24,8 +24,8 @@ Aplikasi kasir (Point of Sale) terpusat untuk toko kelontong, retail, dan grosir
 Satu perintah sesudah clone. Installer memasang Node.js 22 otomatis bila belum ada/terlalu lama, memasang dependensi, membuat `.env` dan database awal, membuat password admin acak, menjalankan service systemd (menyala sendiri sesudah restart), dan memeriksa aplikasi benar-benar menjawab. Port bawaan **5000**; bila bentrok dengan aplikasi lain, port digeser otomatis dan tersimpan.
 
 ```bash
-git clone https://github.com/cyber0404/point-of-sales.git
-cd point-of-sales
+git clone https://github.com/cyber0404/pembukuan-warung.git
+cd pembukuan-warung
 sudo bash quick-install.sh
 ```
 
@@ -43,7 +43,7 @@ Cara 1 — dari dalam aplikasi: login admin → Pengaturan Toko → **Cek** → 
 Cara 2 — dari terminal STB:
 
 ```bash
-cd point-of-sales
+cd pembukuan-warung
 git pull
 sudo bash quick-install.sh
 ```

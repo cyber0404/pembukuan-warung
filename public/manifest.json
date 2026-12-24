@@ -37,7 +37,7 @@
       "name": "Kasir Belanja",
       "short_name": "Kasir",
       "description": "Buka layar kasir transaksi",
-      "url": "/#tab-pos",
+      "url": "/#tab-kasir",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     },
     {
@@ -51,7 +51,7 @@
       "name": "Manajemen Stok",
       "short_name": "Stok",
       "description": "Kelola katalog produk dan inventori",
-      "url": "/#tab-inventory",
+      "url": "/#tab-stok",
       "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]

@@ -11,7 +11,7 @@ Created by Cyber004 · Versi 1.2.0 · Node.js 22 (minimal 20) · Port bawaan 500
 | `npm run migrate` | Migrasi user lama ke salt per-user (interaktif) |
 | `npm run health` | Cek `GET /health` di port dari `.env`/`PORT` (bawaan 5000) |
 | `npm run prod` | Jalankan dengan PM2 (`ecosystem.config.js`, port 5000) |
-| `npm run prod:stop` / `prod:restart` / `prod:logs` | Kelola proses PM2 `point-of-sales` |
+| `npm run prod:stop` / `prod:restart` / `prod:logs` | Kelola proses PM2 `pembukuan-warung` |
 | `npm run db:vacuum` / `db:optimize` | Perawatan database SQLite |
 | `npm run test:hash -- <password>` | Hitung hash PBKDF2 untuk keperluan manual |
 | `npm run desktop` | Jalankan mode desktop Electron (perlu `npm install` penuh) |

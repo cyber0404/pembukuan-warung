@@ -1,12 +1,12 @@
 # Panduan Pasang & Operasional — POS Kasir Pintar UMKM
 
-Created by Cyber004 · Versi 1.2.0 · Repo: `cyber0404/point-of-sales`
+Created by Cyber004 · Versi 1.2.0 · Repo: `cyber0404/pembukuan-warung`
 
 ## Cara paling mudah: STB / server Linux
 
 ```bash
-git clone https://github.com/cyber0404/point-of-sales.git
-cd point-of-sales
+git clone https://github.com/cyber0404/pembukuan-warung.git
+cd pembukuan-warung
 sudo bash quick-install.sh
 ```
 
@@ -18,16 +18,16 @@ Installer akan:
 4. Membuat `.env` dengan `SESSION_SECRET` acak (hanya bila belum ada; `.env` lama tidak ditimpa).
 5. Memasang dependensi produksi saja (`npm ci --omit=dev`), mencoba ulang otomatis bila unduhan gagal sesaat.
 6. Membuat admin pertama berpassword acak bila database masih kosong, ditampilkan sekali di akhir instalasi.
-7. Menjalankan service systemd `point-of-sales` (menyala sendiri sesudah restart) dan health check sampai aplikasi menjawab.
+7. Menjalankan service systemd `pembukuan-warung` (menyala sendiri sesudah restart) dan health check sampai aplikasi menjawab.
 
 Login pertama: username `admin`, password acak dari installer. Buat akun kasir lewat menu **Manajemen User**.
 
 Perintah service:
 
 ```bash
-systemctl status point-of-sales
-systemctl restart point-of-sales
-journalctl -u point-of-sales -n 50
+systemctl status pembukuan-warung
+systemctl restart pembukuan-warung
+journalctl -u pembukuan-warung -n 50
 ```
 
 ## Update
@@ -36,7 +36,7 @@ Dari aplikasi: login admin → Pengaturan Toko → Cek → Update Sekarang.
 Dari terminal:
 
 ```bash
-cd point-of-sales
+cd pembukuan-warung
 git pull
 sudo bash quick-install.sh
 ```
@@ -75,6 +75,6 @@ HP dan server harus satu Wi-Fi/LAN. Buka `http://<IP-server>:5000`. Kamera scan 
 
 - **Port bentrok**: installer menggeser port otomatis; alamat final ditampilkan di akhir instalasi dan tersimpan di `.env`.
 - **Lupa password admin**: tidak ada password bawaan. Reset lewat database oleh pemilik server, atau pulihkan dari backup. Jaga password acak dari installer baik-baik.
-- **Aplikasi tidak menjawab**: `journalctl -u point-of-sales -n 50`, periksa port di `.env`.
+- **Aplikasi tidak menjawab**: `journalctl -u pembukuan-warung -n 50`, periksa port di `.env`.
 
 Created by Cyber004

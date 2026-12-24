@@ -8,7 +8,7 @@ Created by Cyber004. Semua perubahan penting dicatat di file ini.
 - Manajemen User & Karyawan terbuka permanen untuk admin, tanpa kode apa pun.
 - Password admin acak saat instalasi; password bawaan dan chip akun demo dihapus. Boot manual dengan database kosong membuat password acak di log.
 - `quick-install.sh`: instal STB satu perintah, Node.js 22 otomatis, port 5000 geser otomatis bila bentrok, systemd, health check, backup dan rollback.
-- Updater dikunci ke `cyber0404/point-of-sales` dengan backup sungguhan dan rollback; database, `.env`, dan pengaturan toko tidak ditimpa.
+- Updater dikunci ke `cyber0404/pembukuan-warung` dengan backup sungguhan dan rollback; database, `.env`, dan pengaturan toko tidak ditimpa.
 - Payload QRIS bawaan dikosongkan; QRIS diisi pemilik toko sendiri.
 - Endpoint pengaturan dan produk kini wajib login; token gateway WhatsApp hanya untuk admin.
 - better-sqlite3 naik ke ^12.11.1 (Node.js 20-26, ARM64/x64).
@@ -216,9 +216,9 @@ npm run prod:restart
 
 ## Support & Contributing
 
-- **Bug Reports**: [GitHub Issues](https://github.com/cyber0404/point-of-sales/issues)
+- **Bug Reports**: [GitHub Issues](https://github.com/cyber0404/pembukuan-warung/issues)
 - **Security Issues**: Lihat `SECURITY.md` untuk responsible disclosure
-- **Questions**: [GitHub Discussions](https://github.com/cyber0404/point-of-sales/discussions)
+- **Questions**: [GitHub Discussions](https://github.com/cyber0404/pembukuan-warung/discussions)
 
 ---
 

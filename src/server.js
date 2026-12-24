@@ -366,7 +366,7 @@ app.get('/api/settings', authenticate, (req, res) => {
     settingsRows.forEach(row => {
       settings[row.key] = row.value;
     });
-    settings.github_repo_url = 'cyber0404/point-of-sales';
+    settings.github_repo_url = 'cyber0404/pembukuan-warung';
     if (req.user.role !== 'ADMIN') delete settings.wa_gateway_token;
     return res.json({ success: true, data: settings });
   } catch (error) {
@@ -394,7 +394,7 @@ app.post('/api/settings', authenticate, (req, res) => {
     if (qris_static_payload !== undefined) {
       upsert.run('qris_static_payload', qris_static_payload.trim());
     }
-    upsert.run('github_repo_url', 'cyber0404/point-of-sales');
+    upsert.run('github_repo_url', 'cyber0404/pembukuan-warung');
     if (quick_products_mode !== undefined) {
       upsert.run('quick_products_mode', String(quick_products_mode).trim());
     }
@@ -609,7 +609,7 @@ app.post('/api/settings/restore', authenticate, (req, res) => {
 app.get('/api/system/version', (req, res) => {
   try {
     const versionInfo = updater.getLocalVersionInfo();
-    const repo = 'cyber0404/point-of-sales';
+    const repo = 'cyber0404/pembukuan-warung';
     return res.json({
       success: true,
       data: {
@@ -626,7 +626,7 @@ app.get('/api/system/version', (req, res) => {
 // Check Update against GitHub (Admin Only / Cashier Allowed Read)
 app.get('/api/system/check-update', authenticate, async (req, res) => {
   try {
-    const repoUrl = 'cyber0404/point-of-sales';
+    const repoUrl = 'cyber0404/pembukuan-warung';
 
     const branch = req.query.branch || 'main';
     const result = await updater.checkGitHubUpdate(repoUrl, branch);
@@ -645,7 +645,7 @@ app.post('/api/system/apply-update', authenticate, async (req, res) => {
 
   try {
     const { branch } = req.body || {};
-    const repo = 'cyber0404/point-of-sales';
+    const repo = 'cyber0404/pembukuan-warung';
 
     // ✅ PERLINDUNGAN: Cek versi GitHub dulu sebelum apply
     // Hanya update jika GitHub punya versi yang LEBIH BARU dari lokal

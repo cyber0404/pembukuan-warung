@@ -1,5 +1,5 @@
 {
-  "name": "point-of-sales",
+  "name": "pembukuan-warung",
   "version": "1.2.0",
   "description": "POS Kasir Pintar UMKM - Point of Sale web, desktop, dan Android. Created by Cyber004.",
   "main": "desktop/main.js",
@@ -10,9 +10,9 @@
     "build:portable": "electron-builder --win portable --x64",
     "build:all": "electron-builder --win nsis portable --x64",
     "prod": "pm2 start ecosystem.config.js",
-    "prod:stop": "pm2 stop point-of-sales",
-    "prod:restart": "pm2 restart point-of-sales",
-    "prod:logs": "pm2 logs point-of-sales",
+    "prod:stop": "pm2 stop pembukuan-warung",
+    "prod:restart": "pm2 restart pembukuan-warung",
+    "prod:logs": "pm2 logs pembukuan-warung",
     "seed": "node src/seed.js",
     "seed:demo": "node src/seed-with-demo.js",
     "migrate": "node src/migrate.js",
@@ -42,6 +42,7 @@
       "public/**/*",
       "desktop/**/*",
       "package.json",
+      "version.txt",
       "!node_modules/electron/**",
       "!node_modules/electron-builder/**",
       "!dist/**"

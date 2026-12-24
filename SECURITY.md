@@ -21,7 +21,7 @@ Created by Cyber004 · Versi 1.2.0
 
 - Server mendengarkan `0.0.0.0:5000` agar HP kasir di LAN bisa masuk. Jangan membuka port ini langsung ke internet tanpa HTTPS dan perlindungan tambahan; gunakan Cloudflare Tunnel/domain sendiri bila perlu akses luar.
 - Endpoint data wajib login; menu admin (laporan, pengaturan, manajemen user, backup/restore, update) hanya untuk role ADMIN dan diperiksa di server, bukan hanya disembunyikan di tampilan.
-- Update dari aplikasi hanya bisa dijalankan admin dan hanya mengambil dari repo resmi `cyber0404/point-of-sales`.
+- Update dari aplikasi hanya bisa dijalankan admin dan hanya mengambil dari repo resmi `cyber0404/pembukuan-warung`.
 
 ## Checklist sesudah instal
 

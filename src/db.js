@@ -567,7 +567,7 @@ function autoMigrateColumns() {
       if (!existing) db.prepare("INSERT INTO m_settings (key, value) VALUES (?, ?)").run(key, val);
     };
     seedSetting('qris_static_payload', '');
-    seedSetting('github_repo_url', 'cyber0404/point-of-sales');
+    seedSetting('github_repo_url', 'cyber0404/pembukuan-warung');
     seedSetting('store_name', 'Toko Saya');
   } catch (e) {
     console.error("Default settings seed error:", e);

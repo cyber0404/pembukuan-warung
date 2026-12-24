@@ -76,7 +76,7 @@ const runSeeding = db.transaction(() => {
   insertSetting.run('store_phone', '08123456789');
   insertSetting.run('receipt_footer', 'Terima kasih atas kunjungan Anda\nStruk ini adalah bukti pembayaran sah');
   insertSetting.run('qris_static_payload', '');
-  insertSetting.run('github_repo_url', 'cyber0404/point-of-sales');
+  insertSetting.run('github_repo_url', 'cyber0404/pembukuan-warung');
   insertSetting.run('quick_products_mode', 'top_selling');
   insertSetting.run('quick_products_pinned_ids', '[]');
   insertSetting.run('wa_gateway_type', 'direct');

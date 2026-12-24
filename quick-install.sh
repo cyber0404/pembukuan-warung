@@ -12,7 +12,7 @@ set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$APP_DIR"
-SERVICE_NAME="point-of-sales"
+SERVICE_NAME="pembukuan-warung"
 DEFAULT_PORT=5000
 CREATED_PASSWORD=""
 BACKUP_DIR=""

@@ -4,4 +4,4 @@ Edisi Cyber004
 - Manajemen User terbuka permanen untuk admin, tanpa kode apa pun
 - Password admin acak saat instalasi, tanpa password bawaan
 - Quick install STB satu perintah, port 5000 geser otomatis bila bentrok
-- Updater ke cyber0404/point-of-sales dengan backup dan rollback
+- Updater ke cyber0404/pembukuan-warung dengan backup dan rollback

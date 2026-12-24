@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: "point-of-sales",
+      name: "pembukuan-warung",
       script: "./src/server.js",
       instances: 1, // SQLite cocok dengan 1 instance (fork mode) untuk menghindari isu locking database pada concurrent writes
       exec_mode: "fork",

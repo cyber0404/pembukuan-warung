@@ -12,7 +12,7 @@ const defaults = {
   store_phone: '',
   receipt_footer: 'Terima kasih atas kunjungan Anda\nStruk ini adalah bukti pembayaran sah',
   qris_static_payload: '',
-  github_repo_url: 'cyber0404/point-of-sales',
+  github_repo_url: 'cyber0404/pembukuan-warung',
   quick_products_mode: 'top_selling',
   quick_products_pinned_ids: '[]',
   wa_gateway_type: 'direct',

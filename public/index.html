@@ -1652,7 +1652,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                           <i class="fa-brands fa-github text-sm"></i>
                         </span>
-                        <input type="text" id="setting-github-repo-input" placeholder="cyber0404/point-of-sales" readonly class="w-full pl-9 pr-3 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none text-slate-800 dark:text-slate-100 shadow-sm rounded-xl">
+                        <input type="text" id="setting-github-repo-input" placeholder="cyber0404/pembukuan-warung" readonly class="w-full pl-9 pr-3 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none text-slate-800 dark:text-slate-100 shadow-sm rounded-xl">
                       </div>
                       <button type="button" onclick="checkSystemUpdate(true)" id="btn-check-update" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white px-3.5 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-sm transition-transform whitespace-nowrap">
                         <i class="fa-solid fa-arrows-rotate"></i> <span>Cek</span>
@@ -4163,6 +4163,10 @@
         if (role === 'ADMIN') {
           fetchUsers();
         }
+        const hashTab = (window.location.hash || '').replace('#tab-', '');
+        if (['kasir','history','stok','hutang','kontak','laporan','expenses','settings','users'].includes(hashTab)) {
+          switchTab(hashTab);
+        }
       } else {
         // Tampilkan halaman login
         document.getElementById('login-screen').classList.remove('hidden');
@@ -4568,17 +4572,6 @@
       }
     }
 
-    function confirmApplyUpdate() {
-      if (!cachedLatestUpdateInfo || !cachedLatestUpdateInfo.has_update) {
-        alert("Tidak ada pembaruan yang siap diinstal.");
-        return;
-      }
-      const label = document.getElementById('modal-update-target-version');
-      if (label) {
-        label.textContent = `v${cachedLatestUpdateInfo.latest_version}`;
-      }
-      openModal('modal-confirm-update');
-    }
 
     function addUpdateLog(msg, type = 'info') {
       const container = document.getElementById('update-progress-lines');
@@ -6339,7 +6332,7 @@
       }
 
       const paperSelect = document.getElementById('receipt-paper-size');
-      const paperSize = paperSelect ? paperSelect.value : '58';
+      const paperSize = paperSelect ? paperSelect.value : (localStorage.getItem('pos_receipt_paper_size') || '58');
       const rDiv = document.getElementById('thermal-receipt');
       if (!rDiv) return;
 
@@ -6630,7 +6623,7 @@
       if (!navigator.bluetooth) {
         // Fallback ke RawBT Android App jika Web Bluetooth tidak didukung browser
         const paperSelect = document.getElementById('receipt-paper-size');
-        const paperSize = paperSelect ? paperSelect.value : '58';
+        const paperSize = paperSelect ? paperSelect.value : (localStorage.getItem('pos_receipt_paper_size') || '58');
         const bytes = generateEscPosBytes(receipt || { invoice_no: 'TEST-001', total_amount: 0, items: [] }, paperSize);
         
         let binary = '';
@@ -6648,7 +6641,7 @@
 
       try {
         const paperSelect = document.getElementById('receipt-paper-size');
-        const paperSize = paperSelect ? paperSelect.value : '58';
+        const paperSize = paperSelect ? paperSelect.value : (localStorage.getItem('pos_receipt_paper_size') || '58');
         const dataBytes = generateEscPosBytes(receipt || {
           invoice_no: 'TEST-BLUETOOTH',
           sale_date: new Date().toISOString(),
@@ -6795,7 +6788,7 @@
         return;
       }
       const paperSelect = document.getElementById('receipt-paper-size');
-      const paperSize = paperSelect ? paperSelect.value : '58';
+      const paperSize = paperSelect ? paperSelect.value : (localStorage.getItem('pos_receipt_paper_size') || '58');
       const bytes = generateEscPosBytes(target, paperSize);
       
       let binary = '';
