@@ -1,0 +1,97 @@
+name: Build Pembukuan Warung APK - Cyber004
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - "android-app/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Proyek memakai JavaVersion.VERSION_17 (android-app/app/build.gradle.kts),
+      # AGP 9.1.1 (gradle/libs.versions.toml), Gradle 9.3.1 (gradle-wrapper.properties).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      # compileSdk/targetSdk 35 (android-app/app/build.gradle.kts)
+      - name: Install Android SDK 35
+        run: |
+          sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      # gradlew di repo tidak selalu membawa bit executable
+      - name: Build debug APK
+        working-directory: android-app
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Verify no old branding inside APK
+        run: |
+          APK=$(find android-app/app/build/outputs/apk/debug -name '*.apk' | head -1)
+          test -n "$APK"
+          echo "APK: $APK"
+          rm -rf /tmp/apk-check
+          mkdir -p /tmp/apk-check
+          unzip -q "$APK" -d /tmp/apk-check
+          if grep -R -i -a -E 'ali''jaya|ali'' jaya|ali''jayanet' /tmp/apk-check; then
+            echo "ERROR: old branding found inside APK"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import os, sys
+          old = 'ali' + 'jaya'
+          terms = [t.encode('utf-16-le') for t in (old, 'ali' + ' jaya', old + 'net')]
+          hits = []
+          for root, _dirs, files in os.walk('/tmp/apk-check'):
+              for name in files:
+                  path = os.path.join(root, name)
+                  data = open(path, 'rb').read().lower()
+                  if any(t in data for t in terms):
+                      hits.append(path)
+          if hits:
+              print('ERROR: old branding (UTF-16) found inside APK:', hits)
+              sys.exit(1)
+          print('OK: no old branding inside APK (UTF-8 and UTF-16)')
+          PY
+
+      - name: Rename APK
+        run: |
+          APK=$(find android-app/app/build/outputs/apk/debug -name '*.apk' | head -1)
+          test -n "$APK"
+          cp "$APK" "Pembukuan-Warung-v1.2.0-Cyber004.apk"
+          sha256sum "Pembukuan-Warung-v1.2.0-Cyber004.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pembukuan-Warung-v1.2.0-Cyber004
+          path: Pembukuan-Warung-v1.2.0-Cyber004.apk
+
+      - name: Publish APK to Release v1.2.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v1.2.0 > /dev/null 2>&1; then
+            gh release create v1.2.0 \
+              --title "Pembukuan Warung v1.2.0 - Cyber004" \
+              --notes "POS Kasir Pintar UMKM v1.2.0 by Cyber004. APK Android (package com.cyber004.pos, minimal Android 7) dibangun otomatis oleh GitHub Actions dari source android-app/ dan terverifikasi bersih dari branding lama. Hubungkan APK ke alamat server Pembukuan Warung Anda saat pertama dibuka."
+          fi
+          gh release upload v1.2.0 "Pembukuan-Warung-v1.2.0-Cyber004.apk" --clobber
