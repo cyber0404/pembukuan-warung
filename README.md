@@ -50,6 +50,14 @@ sudo bash quick-install.sh
 
 Keduanya aman: database, `.env`, password, dan pengaturan toko tidak ditimpa. Installer mencadangkan database dan `.env` ke folder `backups/` sebelum mengubah apa pun, dan mengembalikannya bila instalasi gagal di tengah.
 
+## APK Android
+
+APK Android (package `com.cyber004.pos`, minimal Android 7) dibuat **otomatis oleh GitHub Actions** dari source `android-app/` setiap ada perubahan Android di branch `main`, dan hasil build yang lolos pemeriksaan branding diterbitkan sebagai asset Release:
+
+**[Unduh APK di halaman Release](https://github.com/cyber0404/pembukuan-warung/releases)** — cari file `Pembukuan-Warung-v1.2.0-Cyber004.apk` pada Release **v1.2.0**.
+
+Catatan jujur: APK baru tersedia sesudah build pertama di GitHub Actions terbukti berhasil. Bila halaman Release masih kosong, berarti build belum selesai atau gagal — statusnya bisa dilihat di tab **Actions** repo ini. Saat pertama dibuka, APK meminta alamat server Pembukuan Warung Anda (contoh `http://192.168.1.100:5000`), jadi servernya harus sudah jalan dan HP berada di jaringan yang sama.
+
 ## Menjalankan manual (tanpa installer)
 
 Prasyarat: Node.js 22 (minimal 20).
