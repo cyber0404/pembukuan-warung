@@ -4164,7 +4164,10 @@
           fetchUsers();
         }
         const hashTab = (window.location.hash || '').replace('#tab-', '');
-        if (['kasir','history','stok','hutang','kontak','laporan','expenses','settings','users'].includes(hashTab)) {
+        const allowedTabs = role === 'ADMIN'
+          ? ['kasir','history','stok','hutang','kontak','laporan','expenses','settings','users']
+          : ['kasir','history','stok','hutang','kontak','expenses'];
+        if (allowedTabs.includes(hashTab)) {
           switchTab(hashTab);
         }
       } else {

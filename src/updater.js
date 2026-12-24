@@ -314,8 +314,10 @@ async function applyGitHubUpdate(repoInput, branch = 'main') {
     // 7. Baca versi baru setelah update
     const newVersionInfo = getLocalVersionInfo();
 
-    // 8. Bersihkan temporary folder
+    // 8. Bersihkan temporary folder + state rollback (update sukses,
+    // rollback basi tidak boleh pernah terpakai update berikutnya)
     fs.rmSync(tempDir, { recursive: true, force: true });
+    global.__posUpdateRollback = null;
 
     return {
       success: true,
