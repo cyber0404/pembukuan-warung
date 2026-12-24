@@ -1,0 +1,79 @@
+{
+  "name": "point-of-sales",
+  "version": "1.2.0",
+  "description": "POS Kasir Pintar UMKM - Point of Sale web, desktop, dan Android. Created by Cyber004.",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "desktop": "electron desktop/main.js",
+    "build:win": "electron-builder --win nsis --x64",
+    "build:portable": "electron-builder --win portable --x64",
+    "build:all": "electron-builder --win nsis portable --x64",
+    "prod": "pm2 start ecosystem.config.js",
+    "prod:stop": "pm2 stop point-of-sales",
+    "prod:restart": "pm2 restart point-of-sales",
+    "prod:logs": "pm2 logs point-of-sales",
+    "seed": "node src/seed.js",
+    "seed:demo": "node src/seed-with-demo.js",
+    "migrate": "node src/migrate.js",
+    "db:vacuum": "node -e \"const db=require('./src/db');db.pragma('vacuum');console.log('✅ Database vacuum selesai!')\"",
+    "db:optimize": "node -e \"const db=require('./src/db');db.pragma('optimize');console.log('✅ Database optimize selesai!')\"",
+    "health": "node -e \"const h=require('http');const p=process.env.PORT||5000;h.get('http://127.0.0.1:'+p+'/health',(r)=>{let d='';r.on('data',c=>d+=c);r.on('end',()=>console.log(d))}).on('error',e=>{console.error(e.message);process.exit(1)})\"",
+    "test:hash": "node -e \"const c=require('crypto');const p=process.argv[1];if(!p){console.error('Pakai: npm run test:hash -- <password>');process.exit(1)}const s=c.randomBytes(16).toString('hex');console.log(c.pbkdf2Sync(p,s,100000,64,'sha512').toString('hex'));console.log('salt:',s)\""
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.cyber004.pos",
+    "productName": "POS Kasir Pintar UMKM",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "public/**/*",
+      "desktop/**/*",
+      "package.json",
+      "!node_modules/electron/**",
+      "!node_modules/electron-builder/**",
+      "!dist/**"
+    ],
+    "win": {
+      "icon": "desktop/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "POS Kasir Pintar"
+    }
+  },
+  "author": "Cyber004",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  }
+}
